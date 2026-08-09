@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitTrack — Fitness Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand">Fit<span>Track</span></div>
+      <p class="muted">Your simple personal fitness dashboard.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth="login">Login</button>
+        <button class="auth-tab" data-auth="register">Register</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <label>Email<input id="loginEmail" type="email" required></label>
+        <label>Password<input id="loginPassword" type="password" required></label>
+        <button class="primary-btn" type="submit">Login</button>
+        <p id="loginMsg" class="form-msg"></p>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <label>Name<input id="registerName" type="text" required minlength="2"></label>
+        <label>Email<input id="registerEmail" type="email" required></label>
+        <label>Password<input id="registerPassword" type="password" required minlength="6"></label>
+        <button class="primary-btn" type="submit">Create Account</button>
+        <p id="registerMsg" class="form-msg"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">Fit<span>Track</span></div>
+      <nav id="nav">
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="bmi">BMI</button>
+        <button class="nav-btn" data-section="calories">Calories</button>
+        <button class="nav-btn" data-section="workouts">Workouts</button>
+        <button class="nav-btn" data-section="diet">Diet</button>
+        <button class="nav-btn" data-section="habits">Habits</button>
+        <button class="nav-btn" data-section="chatbot">Chatbot</button>
+        <button class="nav-btn" data-section="profile">Profile</button>
+      </nav>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">FITNESS TRACKER</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="user-pill" id="userPill"></div>
+      </header>
+
+      <div id="toast" class="toast"></div>
+
+      <section id="dashboard" class="section active">
+        <div class="hero-card">
+          <div>
+            <p class="eyebrow">WELCOME BACK</p>
+           <h1>Train Smarter. Live Stronger</h1> 
+            <p id="goalSuggestion">Choose a fitness goal to personalize your plan.</p>
+          </div>
+          <div class="streak-big"><strong id="dashStreak">0</strong><span>day streak</span></div>
+        </div>
+
+        <div class="goal-grid">
+          <button class="goal-card" data-goal="Weight Loss"><span>🔥</span><strong>Weight Loss</strong><small>Build healthy habits</small></button>
+          <button class="goal-card" data-goal="Weight Gain"><span>💪</span><strong>Weight Gain</strong><small>Support healthy growth</small></button>
+          <button class="goal-card" data-goal="Maintain Weight"><span>⚖️</span><strong>Maintain Weight</strong><small>Keep a balanced routine</small></button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span>BMI</span><strong id="dashBMI">—</strong><small id="dashBMICat">Not calculated</small></div>
+          <div class="stat-card"><span>Calories</span><strong id="dashCalories">—</strong><small>daily target</small></div>
+          <div class="stat-card"><span>Water</span><strong><span id="dashWater">0</span>/8</strong><small>glasses today</small></div>
+          <div class="stat-card"><span>Workout</span><strong id="dashWorkout">0</strong><small>completed today</small></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h3>Today's Progress</h3><p class="muted">Keep building your routine.</p></div><strong id="dashPercent">0%</strong></div>
+          <div class="progress"><span id="dashProgress"></span></div>
+          <div class="mini-grid">
+            <div>Habits <strong id="dashHabits">0/3</strong></div>
+            <div>Meals <strong id="dashMeals">0</strong></div>
+            <div>Water <strong id="dashWater2">0/8</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="bmi" class="section">
+        <div class="section-grid">
+          <div class="card">
+            <h2>BMI Calculator</h2>
+            <p class="muted">Enter your height and weight.</p>
+            <form id="bmiForm" class="form-grid">
+              <label>Height (cm)<input id="bmiHeight" type="number" min="50" max="250" step="0.1" required></label>
+              <label>Weight (kg)<input id="bmiWeight" type="number" min="20" max="300" step="0.1" required></label>
+              <button class="primary-btn full" type="submit">Calculate BMI</button>
+            </form>
+          </div>
+          <div class="result-card">
+            <span>Your BMI</span><strong id="bmiValue">—</strong><p id="bmiCategory">Calculate to see your category.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>BMI History</h3>
+          <div id="bmiHistory" class="history-list"></div>
+        </div>
+      </section>
+
+      <section id="calories" class="section">
+        <div class="section-grid">
+          <div class="card">
+            <h2>Calorie Calculator</h2>
+            <p class="muted">Uses the Mifflin-St Jeor equation.</p>
+            <form id="calorieForm" class="form-grid">
+              <label>Age<input id="calAge" type="number" min="13" max="100" required></label>
+              <label>Gender<select id="calGender" required><option value="male">Male</option><option value="female">Female</option></select></label>
+              <label>Height (cm)<input id="calHeight" type="number" min="100" max="250" required></label>
+              <label>Weight (kg)<input id="calWeight" type="number" min="20" max="300" required></label>
+              <label class="full">Activity Level
+                <select id="calActivity">
+                  <option value="1.2">Sedentary</option>
+                  <option value="1.375">Lightly active</option>
+                  <option value="1.55">Moderately active</option>
+                  <option value="1.725">Very active</option>
+                  <option value="1.9">Extra active</option>
+                </select>
+              </label>
+              <button class="primary-btn full" type="submit">Calculate Calories</button>
+            </form>
+          </div>
+          <div class="result-card"><span>Estimated Daily Calories</span><strong id="calorieValue">—</strong><p>calories/day</p></div>
+        </div>
+        <div class="card"><h3>Calorie History</h3><div id="calorieHistory" class="history-list"></div></div>
+      </section>
+
+      <section id="workouts" class="section">
+        <div class="card">
+          <div class="card-head"><div><h2>Workout Plans</h2><p class="muted">Choose a plan that matches your experience.</p></div></div>
+          <div class="workout-tabs">
+            <button class="plan-btn active" data-plan="Beginner">Beginner</button>
+            <button class="plan-btn" data-plan="Intermediate">Intermediate</button>
+            <button class="plan-btn" data-plan="Advanced">Advanced</button>
+          </div>
+          <div id="workoutDetails" class="exercise-list"></div>
+          <button id="completeWorkoutBtn" class="primary-btn">Mark Today's Workout Complete</button>
+        </div>
+        <div class="card"><h3>Today's Workout Logs</h3><div id="workoutLogs" class="history-list"></div></div>
+      </section>
+
+      <section id="diet" class="section">
+        <div class="card">
+          <h2>Personalized Diet Plan</h2>
+          <p id="dietIntro" class="muted"></p>
+          <div id="dietPlan" class="diet-grid"></div>
+        </div>
+      </section>
+
+      <section id="habits" class="section">
+        <div class="section-grid">
+          <div class="card">
+            <div class="card-head"><div><h2>Daily Habits</h2><p class="muted" id="habitDate"></p></div><strong id="habitCount">0/3</strong></div>
+            <div id="habitList" class="habit-list"></div>
+            <div class="progress"><span id="habitProgress"></span></div>
+          </div>
+          <div class="card">
+            <h2>Daily Tracking</h2>
+            <div class="tracker-row"><span>💧 Water glasses</span><strong id="waterCount">0</strong><div><button class="small-btn" id="waterMinus">−</button><button class="small-btn" id="waterPlus">+</button></div></div>
+            <div class="tracker-row"><span>🍽️ Meals eaten</span><strong id="mealCount">0</strong><div><button class="small-btn" id="mealMinus">−</button><button class="small-btn" id="mealPlus">+</button></div></div>
+            <div class="tracker-row"><span>🏋️ Workouts</span><strong id="workoutCount">0</strong><div><button class="small-btn" id="workoutMinus">−</button><button class="small-btn" id="workoutPlus">+</button></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="chatbot" class="section">
+        <div class="chat-card">
+          <div class="chat-head"><div><h2>FitBot 🤖</h2><p>Predefined fitness assistant</p></div></div>
+          <div id="chatMessages" class="chat-messages"></div>
+          <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask about workouts, water, diet..." autocomplete="off" required><button class="primary-btn">Send</button></form>
+        </div>
+      </section>
+
+      <section id="profile" class="section">
+        <div class="card">
+          <h2>Profile</h2>
+          <form id="profileForm" class="form-grid">
+            <label>Name<input id="profileName" required></label>
+            <label>Email<input id="profileEmail" type="email" disabled></label>
+            <label class="full">Fitness Goal<select id="profileGoal"><option>Weight Loss</option><option>Weight Gain</option><option>Maintain Weight</option></select></label>
+            <button class="primary-btn full">Save Profile</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
